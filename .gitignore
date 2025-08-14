@@ -9,6 +9,7 @@ document
 .vscode
 venv
 db.sqlite3
+.idea
 media
 
 # Backup files # 
