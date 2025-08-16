@@ -26,12 +26,12 @@ class Account(AbstractUser,PermissionsMixin):
 
     groups = models.ManyToManyField(
         Group,
-        related_name="account_users",  # 👈 changed
+        related_name="account_users",
         blank=True
     )
     user_permissions = models.ManyToManyField(
         Permission,
-        related_name="account_users",  # 👈 changed
+        related_name="account_users",
         blank=True
     )
     objects = AccountManager()
