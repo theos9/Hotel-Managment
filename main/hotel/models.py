@@ -8,6 +8,9 @@ class Hotel(models.Model):
     email = models.EmailField(max_length=254, blank=True, null=True)
     rating = models.PositiveIntegerField(default=5,validators=[MinValueValidator(1), MaxValueValidator(5)])
 
+    class Meta:
+        verbose_name = "Hotel"
+        verbose_name_plural = "Hotels"
     def __str__(self):
         return self.name
 
@@ -26,6 +29,10 @@ class RoomType(models.Model):
     price_per_night = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
     capacity = models.PositiveIntegerField()
 
+    class Meta:
+        verbose_name = "Room Type"
+        verbose_name_plural = "Room Types"
+
     def __str__(self):
         return self.name
 
@@ -40,6 +47,10 @@ class Room(models.Model):
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name='rooms_hotel')
     room_type = models.ForeignKey(RoomType, on_delete=models.CASCADE, related_name='rooms_room_type')
     status = models.CharField(choices=STATUS_CHOICES, max_length=15, default='available')
+
+    class Meta:
+        verbose_name = "Room"
+        verbose_name_plural = "Rooms"
 
     def __str__(self):
         return f"{self.hotel} - {self.room_type} = {self.room_number}"
