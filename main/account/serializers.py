@@ -1,5 +1,6 @@
 from rest_framework import serializers , status
 from .models import Account
+from rest_framework_simplejwt.tokens import RefreshToken
 
 class RegisterSerializer(serializers.ModelSerializer):
     password_confirm = serializers.CharField(write_only=True)
@@ -20,4 +21,34 @@ class RegisterSerializer(serializers.ModelSerializer):
         validated_data.pop('password_confirm')
         return Account.objects.create_user(**validated_data)
 
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+
+    def validate(self, data):
+        email = data.get('email')
+        password = data.get('password')
+
+        if not email or not password:
+            raise serializers.ValidationError("Email and password are required")
+
+        try:
+            user = Account.objects.get(email=email)
+        except Account.DoesNotExist:
+            raise serializers.ValidationError("User with this email does not exist")
+
+        if not user.check_password(password):
+            raise serializers.ValidationError("Incorrect password")
+
+        if not user.is_active:
+            raise serializers.ValidationError("This account is inactive")
+
+        refresh = RefreshToken.for_user(user)
+
+        return {
+            "user_id": user.id,
+            "email": user.email,
+            "access": str(refresh.access_token),
+            "refresh": str(refresh)
+        }
 
