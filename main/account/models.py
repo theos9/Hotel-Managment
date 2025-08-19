@@ -16,6 +16,7 @@ class AccountManager(BaseUserManager):
         return self.create_user(email,password,**extra_fields)
 
 class Account(AbstractUser,PermissionsMixin):
+    username = None
     email = models.EmailField(max_length=255,unique=True)
     first_name = models.CharField(max_length=50,blank=True,null=True)
     last_name = models.CharField(max_length=50,blank=True,null=True)
@@ -37,7 +38,7 @@ class Account(AbstractUser,PermissionsMixin):
     objects = AccountManager()
 
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["first_name", "last_name"]
+    REQUIRED_FIELDS = []
 
     class Meta:
         verbose_name = "User"
