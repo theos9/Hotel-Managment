@@ -30,18 +30,18 @@ class LoginSerializer(serializers.Serializer):
         password = data.get('password')
 
         if not email or not password:
-            raise serializers.ValidationError("Email and password are required")
+            raise serializers.ValidationError("Email and password are required", code=status.HTTP_400_BAD_REQUEST)
 
         try:
             user = Account.objects.get(email=email)
         except Account.DoesNotExist:
-            raise serializers.ValidationError("User with this email does not exist")
+            raise serializers.ValidationError("User with this email does not exist", code=status.HTTP_404_NOT_FOUND)
 
         if not user.check_password(password):
-            raise serializers.ValidationError("Incorrect password")
+            raise serializers.ValidationError("Incorrect password", code=status.HTTP_401_UNAUTHORIZED)
 
         if not user.is_active:
-            raise serializers.ValidationError("This account is inactive")
+            raise serializers.ValidationError("This account is inactive", code=status.HTTP_403_FORBIDDEN)
 
         refresh = RefreshToken.for_user(user)
 
