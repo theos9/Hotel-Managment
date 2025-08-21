@@ -2,11 +2,20 @@ from rest_framework import generics, status
 from rest_framework.response import Response
 from .models import Hotel, RoomType, Room
 from .serializers import HotelSerializer, RoomSerializer, RoomTypeSerializer
+from .filters import HotelFilter , RoomFilter
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.pagination import PageNumberPagination
 
-
+class Pagination(PageNumberPagination):
+    page_size = 10
+    page_size_query_param = 'page_size'
+    max_page_size = 100
 class HotelListView(generics.ListAPIView):
     queryset = Hotel.objects.all()
     serializer_class = HotelSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = HotelFilter
+    pagination_class = Pagination
 
 
 class HotelDetailView(generics.RetrieveAPIView):
@@ -19,10 +28,12 @@ class RoomListView(generics.ListAPIView):
     allowed_statuses = ['available', 'cleaning']
     queryset = Room.objects.filter(status__in=allowed_statuses)
     serializer_class = RoomSerializer
+    pagination_class = Pagination
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = RoomFilter
 
 
 class RoomDetailView(generics.RetrieveAPIView):
-    # queryset = Room.objects.filter(status='available')
     serializer_class = RoomSerializer
     lookup_field = 'id'
 
@@ -39,3 +50,4 @@ class RoomDetailView(generics.RetrieveAPIView):
 class RoomTypeListView(generics.ListAPIView):
     queryset = RoomType.objects.all()
     serializer_class = RoomTypeSerializer
+    pagination_class = Pagination
