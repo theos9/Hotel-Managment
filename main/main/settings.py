@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'account',
     'hotel',
+    'orders',
     'django_filters',
 ]
 AUTH_USER_MODEL = "account.Account"
