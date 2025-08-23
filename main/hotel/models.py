@@ -34,7 +34,7 @@ class RoomType(models.Model):
         verbose_name_plural = "Room Types"
 
     def __str__(self):
-        return self.name
+        return f"{self.name} - {self.price_per_night}"
 
 class Room(models.Model):
     STATUS_CHOICES = [
