@@ -1,7 +1,7 @@
 from rest_framework import generics , status
 from rest_framework.response import Response
 from .serializers import RegisterSerializer , LoginSerializer , ProfileSerializer
-
+from rest_framework.permissions import IsAuthenticated
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
 
@@ -15,7 +15,7 @@ class LoginView(generics.GenericAPIView):
 
 class ProfileView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = ProfileSerializer
-
+    permission_classes = [IsAuthenticated]
     def get_object(self):
         return self.request.user
 
